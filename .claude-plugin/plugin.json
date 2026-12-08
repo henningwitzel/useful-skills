@@ -1,0 +1,10 @@
+{
+  "name": "useful-skills",
+  "description": "Small, practical skills for coding agents. Starts with /handoff: end a long session with a handoff file and resume cleanly.",
+  "version": "0.1.0",
+  "author": { "name": "Henning Witzel", "url": "https://hwa.design" },
+  "homepage": "https://github.com/henningwitzel/useful-skills",
+  "repository": "https://github.com/henningwitzel/useful-skills",
+  "license": "MIT",
+  "skills": "./skills"
+}
