@@ -55,17 +55,35 @@ This skill has two modes. With no argument (or "write"), write the file. With "r
    that wasn't verified; say "untested" instead.
 
 4. **Show the user the file** (or its sections 5 and 6 if it's long) and ask them to check that the failed
-   approaches are right before they reset. Then tell them:
+   approaches are right before they reset.
 
-   > Run `/clear` (or open a new session) and say: **"/handoff resume"** — or, without this skill:
-   > "Read HANDOFF.md, check the current files, and continue from the next step."
+5. **End with a message they can paste into the new session, as is.** Put it last, in its own code block,
+   so it's easy to copy on a phone. Use the file's absolute path, because the new session may start in
+   another folder, and name the next step in a few words so the new agent knows where to start:
 
-5. Don't commit `HANDOFF.md` unless the user asks; it's working state, not project history. If the repo has
+   ````
+   ```
+   /handoff resume <absolute path to HANDOFF.md>
+   ```
+   ````
+
+   Under it, give the fallback for a session without this skill, in its own code block:
+
+   ````
+   ```
+   Read <absolute path to HANDOFF.md>, check it against the current files, and continue from section 6
+   (<the next step in a few words>). Treat section 5 as off-limits.
+   ```
+   ````
+
+   Tell them to run `/clear` or open a new session first, ideally in the project folder.
+
+6. Don't commit `HANDOFF.md` unless the user asks; it's working state, not project history. If the repo has
    a `.gitignore` and the file isn't in it, mention that once.
 
 ## Resume mode
 
-1. Read `HANDOFF.md` (or the path given). If there isn't one, say so and stop.
+1. Read `HANDOFF.md`, or the path given after "resume". If there isn't one, say so and stop.
 2. **Check it against reality** before trusting it: `git status`, `git log -1`, and the files in section 3.
    If the branch, last commit or file contents don't match what the handoff says, tell the user what
    differs before doing anything.

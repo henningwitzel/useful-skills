@@ -13,7 +13,8 @@ Each skill below says what it does, why it's worth having, and when to reach for
 stand, the files involved, what changed, what failed and why (marked *do not repeat*), and the next step.
 Before writing, it checks `git status`, the diff and the files themselves, so the file describes what is
 actually on disk, not what the conversation remembers. It then shows you the failed approaches to confirm
-and tells you what to type after `/clear`.
+and ends with a ready-to-paste message for the new session: the resume command with the file's full path, plus a
+plain-language fallback for sessions without the skill.
 
 `/handoff resume` is the other half. In a fresh session it reads the file, compares it with the repo (branch,
 last commit, the listed files) and tells you if anything changed since. It treats the *do not repeat* list as
